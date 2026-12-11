@@ -1,0 +1,41 @@
+.mast {
+  height: 68px;
+  background: #253e31;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 22px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    32px Georgia,
+    serif;
+  letter-spacing: -1.6px;
+}
+.mark {
+  background: #e2ecbb;
+  color: #253e31;
+  font: italic bold 27px Georgia;
+  width: 32px;
+  height: 34px;
+  text-align: center;
+  border-radius: 4px;
+}
+.mast-rule {
+  height: 21px;
+  border-left: 1px solid #758779;
+}
+.mast-label {
+  font-size: 13px;
+  color: #ebeee6;
+}
+@media (max-width: 650px) {
+  .mast {
+    padding-inline: 18px;
+    height: 56px;
+  }
+}

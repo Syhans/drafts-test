@@ -1,0 +1,113 @@
+<div class="layout">
+  <aside>
+    <div class="index-head">
+      <h2>File index</h2>
+      <span class="count">{{ documents.length }}</span>
+    </div>
+    <nav aria-label="Documents">
+      @for (doc of documents; track doc.id) {
+        <a
+          class="file"
+          [class.active]="active() === doc"
+          [attr.aria-current]="active() === doc ? 'page' : null"
+          [routerLink]="['/documents', doc.id, 'brief']"
+        >
+          <span class="page-icon" aria-hidden="true"></span>
+          <span
+            ><strong>{{ doc.id }}.json</strong><small>{{ doc.type }}</small></span
+          >
+          @if (doc.store.dirty()) {
+            <span class="dot" aria-label="Local draft">●</span>
+          }
+        </a>
+      }
+    </nav>
+  </aside>
+  <main>
+    <div class="crumb">
+      Workspace <span>/</span> <b>{{ active().id }}.json</b>
+    </div>
+    <div class="heading">
+      <div>
+        <p class="eyebrow">{{ active().type }}</p>
+        <h1>{{ store().baseline()?.content?.metadata?.title || active().id }}</h1>
+      </div>
+      <div class="actions">
+        <button
+          type="button"
+          class="reset"
+          [disabled]="!store().ready() || store().busy()"
+          (click)="store().clear()"
+        >
+          <span aria-hidden="true">↶</span> Reset
+        </button>
+        <button
+          class="save"
+          [disabled]="!store().dirty() || store().invalid() || store().busy()"
+          (click)="store().submit()"
+        >
+          Save changes
+        </button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <nav class="tabs" aria-label="Document pages">
+        <a routerLink="brief" routerLinkActive="current" ariaCurrentWhenActive="page">Brief</a>
+        <a routerLink="delivery" routerLinkActive="current" ariaCurrentWhenActive="page"
+          >Delivery</a
+        >
+        <a routerLink="json" routerLinkActive="current" ariaCurrentWhenActive="page"
+          >JSON preview</a
+        >
+      </nav>
+      <span class="status" role="status">
+        @if (store().busy()) {
+          Working…
+        } @else if (store().storageError()) {
+          Storage error
+        } @else if (!store().ready()) {
+          Unavailable
+        } @else if (store().pendingStorage()) {
+          Updating locally…
+        } @else if (store().dirty()) {
+          ● Local draft
+        } @else {
+          ✓ Saved
+        }
+      </span>
+    </div>
+    @if (store().error()) {
+      <p class="alert" role="alert">
+        {{ store().error() }}
+        @if (!store().ready()) {
+          <button (click)="store().load()">Retry</button>
+        }
+      </p>
+    }
+    @if (store().storageError()) {
+      <p class="alert" role="alert">
+        {{ store().storageError() }} <button (click)="store().persist()">Retry storage</button>
+      </p>
+    }
+    @if (store().ready()) {
+      <section class="sheet">
+        @if (store().dirty() && store().invalid()) {
+          <p class="alert">
+            Complete the required edits before saving.
+            @if (store().fields.metadata().invalid() || store().fields.brief().invalid()) {
+              <a routerLink="brief">Review brief fields</a>
+            }
+            @if (store().fields.delivery().invalid()) {
+              <a routerLink="delivery">Review milestones and tasks</a>
+            }
+          </p>
+        }
+        <router-outlet />
+        <footer>
+          <span class="tiny-page" aria-hidden="true">▤</span> {{ active().id }}.json
+          <span class="rev">Revision {{ store().baseline()?.revision }}</span>
+        </footer>
+      </section>
+    }
+  </main>
+</div>

@@ -1,3 +1,117 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+:root {
+  --green: #253e31;
+  --line: #d6d9cd;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #252923;
+  background: #f8f8f4;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+pre:focus-visible {
+  outline: 3px solid #935719;
+  outline-offset: 3px;
+}
+button {
+  border: 0;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+@layer components {
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 21px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet-head h2 {
+    font-size: 24px;
+    letter-spacing: -0.7px;
+  }
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: #edf0e5;
+    color: var(--green);
+    border-radius: 4px;
+    font: 21px Georgia;
+  }
+  fieldset {
+    border: none;
+    margin: 0;
+    padding: 24px 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .wide {
+    grid-column: 1/-1;
+  }
+  .field {
+    min-width: 0;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+  input:not([type='checkbox']),
+  textarea {
+    width: 100%;
+    border: 1px solid #858e80;
+    border-radius: 4px;
+    padding: 10px 12px;
+    background: #fdfdfa;
+    font-size: 15px;
+    line-height: 1.5;
+    color: inherit;
+  }
+  textarea {
+    resize: vertical;
+    display: block;
+  }
+
+  @media (max-width: 650px) {
+    fieldset {
+      grid-template-columns: 1fr;
+      padding: 18px;
+    }
+  }
+}
+a:focus-visible {
+  outline: 3px solid #935719;
+  outline-offset: 2px;
+}

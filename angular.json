@@ -62,7 +62,10 @@
               "buildTarget": "drafts-test:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "server/proxy.json"
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

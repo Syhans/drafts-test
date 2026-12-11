@@ -1,0 +1,122 @@
+[
+  {
+    "id": "creative-brief",
+    "filename": "creative-brief.json",
+    "type": "Project brief",
+    "content": {
+      "metadata": {
+        "title": "Creative brief",
+        "team": {
+          "owner": "Studio team"
+        }
+      },
+      "brief": {
+        "summary": "Define the creative direction for the spring collection.",
+        "body": "Develop a cohesive identity for the spring collection across print and digital.\n\nThe work should feel warm, tactile, and considered. Use natural materials and a restrained color palette as the starting point.",
+        "audience": {
+          "primary": "Spring collection customers"
+        }
+      },
+      "delivery": {
+        "milestones": [
+          {
+            "id": "review",
+            "label": "Concept review",
+            "tasks": [
+              {
+                "id": "task-1",
+                "label": "Gather references",
+                "done": false
+              },
+              {
+                "id": "task-2",
+                "label": "Select a direction",
+                "done": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "field-notes",
+    "filename": "field-notes.json",
+    "type": "Research notes",
+    "content": {
+      "metadata": {
+        "title": "Field notes",
+        "team": {
+          "owner": "Research team"
+        }
+      },
+      "brief": {
+        "summary": "Observations from our studio visits.",
+        "body": "Participants kept sketches, material samples, and handwritten notes together. Bring these observations into the next design review.",
+        "audience": {
+          "primary": "Studio researchers"
+        }
+      },
+      "delivery": {
+        "milestones": [
+          {
+            "id": "review",
+            "label": "Research synthesis",
+            "tasks": [
+              {
+                "id": "task-1",
+                "label": "Group observations",
+                "done": false
+              },
+              {
+                "id": "task-2",
+                "label": "Review findings",
+                "done": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "release-plan",
+    "filename": "release-plan.json",
+    "type": "Planning document",
+    "content": {
+      "metadata": {
+        "title": "Release plan",
+        "team": {
+          "owner": "Product team"
+        }
+      },
+      "brief": {
+        "summary": "Prepare the collection for its first release.",
+        "body": "Review the final assets with the studio. Confirm the delivery schedule and publish the approved collection.",
+        "audience": {
+          "primary": "Launch partners"
+        }
+      },
+      "delivery": {
+        "milestones": [
+          {
+            "id": "review",
+            "label": "Launch review",
+            "tasks": [
+              {
+                "id": "task-1",
+                "label": "Approve final assets",
+                "done": false
+              },
+              {
+                "id": "task-2",
+                "label": "Confirm delivery dates",
+                "done": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

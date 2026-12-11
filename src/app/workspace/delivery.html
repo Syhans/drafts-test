@@ -1,0 +1,71 @@
+<div class="sheet-head">
+  <span class="section-icon" aria-hidden="true">☷</span>
+  <h2>Delivery plan</h2>
+</div>
+<fieldset [disabled]="session.store().busy()" aria-label="Delivery plan">
+  <app-text-field name="owner" label="Owner" [field]="fields().metadata.team.owner" />
+  <app-text-field
+    name="audience"
+    label="Primary audience"
+    [field]="fields().brief.audience.primary"
+  />
+  @for (row of fields().delivery.milestones; track row; let index = $index) {
+    @let id = row.id().value();
+    <section class="milestone wide" [attr.aria-labelledby]="'heading-' + id">
+      <div class="row-head">
+        <h3 [id]="'heading-' + id">Milestone {{ index + 1 }}</h3>
+        <button
+          type="button"
+          [attr.aria-label]="'Remove milestone ' + (index + 1)"
+          (click)="removeMilestone(id)"
+        >
+          Remove milestone
+        </button>
+      </div>
+      <app-text-field [name]="'milestone-' + id" label="Milestone name" [field]="row.label" />
+      @for (task of row.tasks; track task; let taskIndex = $index) {
+        <div class="task">
+          <app-text-field
+            [name]="'task-' + id + '-' + task.id().value()"
+            [label]="'Task ' + (taskIndex + 1)"
+            [field]="task.label"
+          />
+          <label class="check"
+            ><input
+              type="checkbox"
+              [formField]="task.done"
+              [attr.aria-label]="'Task ' + (taskIndex + 1) + ' complete'"
+            />
+            Complete</label
+          >
+          <button
+            type="button"
+            [attr.aria-label]="'Remove task ' + (taskIndex + 1)"
+            (click)="removeTask(row, task.id().value())"
+          >
+            Remove
+          </button>
+        </div>
+      }
+      <button
+        type="button"
+        [id]="'add-task-' + id"
+        [disabled]="row.tasks().value().length >= limits.tasks"
+        (click)="addTask(row)"
+      >
+        Add task
+      </button>
+    </section>
+  } @empty {
+    <p class="wide">No milestones yet.</p>
+  }
+  <button
+    type="button"
+    class="wide add"
+    id="add-milestone"
+    [disabled]="fields().delivery.milestones().value().length >= limits.milestones"
+    (click)="addMilestone()"
+  >
+    Add milestone
+  </button>
+</fieldset>
